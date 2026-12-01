@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { CERTS, CERT_FILTERS } from './data';
+import { CERTS, CERTS_NOTE, CERT_FILTERS } from './data';
 import { Reveal, SectionHeader, Tag } from './ui';
 import { Icons } from './icons';
 
@@ -14,7 +14,7 @@ export default function Certifications() {
           index="06"
           label="VERIFIED_SIGNALS"
           title="Verified signals."
-          description="Security and backend foundations — not a badge collection. Every credential opens the original document."
+          description="Security and backend foundations — not a badge collection. Linked credentials open the original document; two have no public link."
           aside={<span className="mono section-head__meta">{String(CERTS.length).padStart(2, '0')} CREDENTIALS</span>}
         />
 
@@ -66,22 +66,28 @@ export default function Certifications() {
                   <Icons.CheckCircle size={13} />
                   VERIFIED
                 </span>
-                <a
-                  className="cert__link mono"
-                  href={cert.url}
-                  target="_blank"
-                  rel="noreferrer noopener"
-                >
-                  VIEW_CREDENTIAL
-                  <Icons.ArrowUpRight size={13} />
-                </a>
+                {cert.url ? (
+                  <a
+                    className="cert__link mono"
+                    href={cert.url}
+                    target="_blank"
+                    rel="noreferrer noopener"
+                  >
+                    VIEW_CREDENTIAL
+                    <Icons.ArrowUpRight size={13} />
+                  </a>
+                ) : (
+                  <span className="mono cert__link cert__link--pending">
+                    PDF_ON_REQUEST
+                  </span>
+                )}
               </div>
             </Reveal>
           ))}
         </div>
 
         <p className="certs__note mono">
-          Credentials open in a new tab. 02 security · 01 compliance · 02 development.
+          {CERTS_NOTE}
         </p>
       </div>
     </section>

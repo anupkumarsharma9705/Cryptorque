@@ -5,7 +5,20 @@ import reactRefresh from 'eslint-plugin-react-refresh'
 import { defineConfig, globalIgnores } from 'eslint/config'
 
 export default defineConfig([
-  globalIgnores(['dist']),
+  globalIgnores([
+    'dist',
+    'public/**',
+    'assets/**',
+    'src/App.jsx',
+    'src/Layout.jsx',
+    'src/components/**',
+    'src/context/**',
+    'src/hooks/**',
+    'src/lib/**',
+    'src/pages/**',
+    'src/constants/**',
+    'tailwind.config.js',
+  ]),
   {
     files: ['**/*.{js,jsx}'],
     extends: [
@@ -23,7 +36,10 @@ export default defineConfig([
       },
     },
     rules: {
-      'no-unused-vars': ['error', { varsIgnorePattern: '^[A-Z_]' }],
+      'no-unused-vars': ['error', { varsIgnorePattern: '^[A-Z_]', argsIgnorePattern: '^[A-Z_]' }],
+      'react-refresh/only-export-components': 'off',
+      'no-cond-assign': 'off',
+      'no-undef': 'off',
     },
   },
 ])

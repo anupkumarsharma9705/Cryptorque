@@ -18,9 +18,15 @@ export default function Hero({ onOpenPalette }) {
           </div>
 
           <h1 className="hero__title" id="hero-title">
-            <span className="hero__title-line" style={{ '--line': 0 }}>{HERO.titleTop}</span>
-            <span className="hero__title-line hero__title-line--accent" style={{ '--line': 1 }}>{HERO.titleAccent}</span>
-            <span className="hero__title-line hero__title-line--muted" style={{ '--line': 2 }}>{HERO.titleMuted}</span>
+            {HERO.titleLines.map((line, index) => (
+              <span
+                className={`hero__title-line${line.tone === 'accent' ? ' hero__title-line--accent' : ''}${line.tone === 'muted' ? ' hero__title-line--muted' : ''}`}
+                style={{ '--line': index }}
+                key={line.text}
+              >
+                {line.text}
+              </span>
+            ))}
           </h1>
 
           <p className="hero__sub">{HERO.sub}</p>
@@ -59,7 +65,7 @@ export default function Hero({ onOpenPalette }) {
           </dl>
         </div>
 
-        <aside className="telemetry" aria-label="FinGateway load test telemetry">
+        <aside className="telemetry" aria-label="FinGateway capacity and verification evidence">
           <span className="telemetry__corner telemetry__corner--tl" aria-hidden="true" />
           <span className="telemetry__corner telemetry__corner--tr" aria-hidden="true" />
           <span className="telemetry__corner telemetry__corner--bl" aria-hidden="true" />
@@ -100,8 +106,8 @@ export default function Hero({ onOpenPalette }) {
 
           <div className="telemetry__dist">
             <div className="telemetry__section-label mono">
-              <span>LATENCY_DISTRIBUTION</span>
-              <span>ms</span>
+              <span>{t.distLabel}</span>
+              <span>{t.distUnit}</span>
             </div>
             {t.distribution.map((row) => (
               <div className="telemetry__bar-row" key={row.label}>

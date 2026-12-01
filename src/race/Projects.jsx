@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { PROJECTS } from './data';
+import { ARCHIVE, LAB, PROJECTS } from './data';
 import { Button, Reveal, SectionHeader, Tag } from './ui';
 import { Icons } from './icons';
 
@@ -21,7 +21,7 @@ export default function Projects({ onOpenArtifact }) {
       <div className="wrap">
         <SectionHeader
           index="03"
-          label="GATEWAY_SYSTEMS"
+          label="SELECTED_WORK"
           title="Systems, not screenshots."
           description="Each project is a case study: the problem, the architecture, what broke, and the evidence that the fix held."
           aside={<span className="mono section-head__meta">{String(PROJECTS.length).padStart(2, '0')} CASES · 01 FLAGSHIP</span>}
@@ -197,6 +197,57 @@ export default function Projects({ onOpenArtifact }) {
               </Reveal>
             );
           })}
+        </div>
+
+        <div className="project-extras">
+          <Reveal className="project-extra project-extra--lab" delay={PROJECTS.length * 60}>
+            <div className="project-extra__head mono">
+              <span>{LAB.label}</span>
+              <span>{String(LAB.items.length).padStart(2, '0')} OPEN</span>
+            </div>
+            <p className="project-extra__note">{LAB.note}</p>
+            {LAB.items.map((item) => (
+              <article className="lab-card" key={item.title}>
+                <div className="lab-card__top">
+                  <span className="lab-card__title">{item.title}</span>
+                  <Tag color="gold">{item.status}</Tag>
+                </div>
+                <span className="mono lab-card__meta">{item.kind} · {item.year}</span>
+                <p className="lab-card__line">{item.line}</p>
+                <p className="lab-card__honest">
+                  <Icons.AlertTriangle size={13} />
+                  <span>{item.honest}</span>
+                </p>
+                <Button
+                  href={item.repo}
+                  variant="ghost"
+                  size="sm"
+                  icon={<Icons.GitHub size={14} />}
+                  iconRight={<Icons.ArrowUpRight size={14} />}
+                >
+                  Source
+                </Button>
+              </article>
+            ))}
+          </Reveal>
+
+          <Reveal className="project-extra project-extra--archive" delay={PROJECTS.length * 60 + 45}>
+            <div className="project-extra__head mono">
+              <span>{ARCHIVE.label}</span>
+              <span>{String(ARCHIVE.items.length).padStart(2, '0')} FILED</span>
+            </div>
+            <p className="project-extra__note">{ARCHIVE.note}</p>
+            {ARCHIVE.items.map((item) => (
+              <article className="archive-card" key={item.title}>
+                <div className="archive-card__top">
+                  <span className="archive-card__title">{item.title}</span>
+                  <span className="mono archive-card__meta">{item.year}</span>
+                </div>
+                <span className="mono lab-card__meta">{item.kind}</span>
+                <p className="archive-card__line">{item.line}</p>
+              </article>
+            ))}
+          </Reveal>
         </div>
       </div>
     </section>

@@ -16,7 +16,7 @@ function ArchitectureArtifact({ artifact }) {
         <div className="arch__pipeline">
           <div className="arch__pipeline-head mono">
             <span>GATEWAY :8081</span>
-            <span>7-STAGE FILTER PIPELINE</span>
+            <span>{artifact.pipelineLabel}</span>
           </div>
           {artifact.stages.map((stage) => (
             <div className="arch__stage" key={stage.n}>
@@ -98,45 +98,16 @@ function ThreatArtifact({ artifact }) {
 }
 
 function K6Artifact({ artifact }) {
-  const s = artifact.summary;
-  const summary = [
-    ['DURATION', s.duration],
-    ['VIRTUAL USERS', s.virtualUsers],
-    ['REQUESTS', s.totalRequests],
-    ['THROUGHPUT', `${s.requestsPerSecond} rps`],
-    ['AVG LATENCY', s.avgLatency],
-    ['P95 LATENCY', s.p95Latency],
-    ['P99 LATENCY', s.p99Latency],
-    ['ERROR RATE', s.errorRate],
-  ];
-
-  const raw = JSON.stringify(
-    {
-      duration: s.duration,
-      virtual_users: s.virtualUsers,
-      total_requests: s.totalRequests,
-      requests_per_second: s.requestsPerSecond,
-      latency: {
-        avg: s.avgLatency,
-        p90: s.p90Latency,
-        p95: s.p95Latency,
-        p99: s.p99Latency,
-        max: s.maxLatency,
-      },
-      error_rate: s.errorRate,
-      attack_detection_rate: s.attackDetectionRate,
-    },
-    null,
-    2,
-  );
+  const passed = artifact.thresholds.filter((threshold) => threshold.pass !== false).length;
+  const raw = JSON.stringify(artifact.json, null, 2);
 
   return (
     <div className="artifact-stack">
       <div className="k6-summary">
-        {summary.map(([label, value]) => (
-          <div className="k6-summary__item" key={label}>
-            <span className="k6-summary__label mono">{label}</span>
-            <span className="k6-summary__value mono">{value}</span>
+        {artifact.summary.map((item) => (
+          <div className="k6-summary__item" key={item.label}>
+            <span className="k6-summary__label mono">{item.label}</span>
+            <span className="k6-summary__value mono">{item.value}</span>
           </div>
         ))}
       </div>
@@ -144,8 +115,10 @@ function K6Artifact({ artifact }) {
       <div className="k6-grid">
         <div className="k6-block">
           <div className="k6-block__head mono">
-            <span>THRESHOLDS</span>
-            <Tag color="green">04 / 04 PASS</Tag>
+            <span>{artifact.thresholdLabel || 'THRESHOLDS'}</span>
+            <Tag color="green">
+              {String(passed).padStart(2, '0')} / {String(artifact.thresholds.length).padStart(2, '0')} PASS
+            </Tag>
           </div>
           <div className="k6-thresholds">
             {artifact.thresholds.map((threshold) => (
@@ -153,7 +126,9 @@ function K6Artifact({ artifact }) {
                 <span className="mono k6-threshold__name">{threshold.name}</span>
                 <span className="mono k6-threshold__rule">{threshold.rule}</span>
                 <span className="mono k6-threshold__actual">{threshold.actual}</span>
-                <Tag color="green">PASS</Tag>
+                <Tag color={threshold.pass === false ? 'red' : 'green'}>
+                  {threshold.pass === false ? 'MISS' : 'PASS'}
+                </Tag>
               </div>
             ))}
           </div>
@@ -161,15 +136,17 @@ function K6Artifact({ artifact }) {
 
         <div className="k6-block">
           <div className="k6-block__head mono">
-            <span>SCENARIO_MIX</span>
-            <span>VUs / RPS</span>
+            <span>{artifact.scenarioLabel || 'SCENARIO_MIX'}</span>
+            <span>{artifact.scenarioMeta || 'VUs / RPS'}</span>
           </div>
           <div className="k6-scenarios">
             {artifact.scenarios.map((scenario) => (
               <div className="k6-scenario" key={scenario.name}>
                 <div className="k6-scenario__top">
                   <span>{scenario.name}</span>
-                  <span className="mono">{scenario.vus} VUs · {scenario.rps} rps</span>
+                  <span className="mono">
+                    {scenario.detail || `${scenario.vus} VUs · ${scenario.rps} rps`}
+                  </span>
                 </div>
                 <div className="k6-scenario__track" aria-hidden="true">
                   <span
@@ -185,7 +162,7 @@ function K6Artifact({ artifact }) {
 
       <div className="code-block">
         <div className="code-block__head mono">
-          <span>k6-summary.json</span>
+          <span>{artifact.jsonFile || 'k6-summary.json'}</span>
           <CopyButton value={raw} label="Copy JSON" copiedLabel="Copied" />
         </div>
         <pre className="code-block__pre"><code>{raw}</code></pre>
@@ -193,7 +170,7 @@ function K6Artifact({ artifact }) {
 
       <p className="artifact-footnote mono">
         <Icons.AlertTriangle size={13} />
-        Full k6 report available on request. Numbers above are from a 60-second run, not a production SLA.
+        {artifact.footnote}
       </p>
     </div>
   );
@@ -280,8 +257,8 @@ export default function Artifacts({ activeTab, setActiveTab }) {
           index="04"
           label="ENGINEERING_ARTIFACTS"
           title="Receipts."
-          description="Claims are cheap. These are the files behind the claims — the architecture, the threat model, the load test, and the decisions."
-          aside={<span className="mono section-head__meta">04 FILES · READ_ONLY</span>}
+          description="Claims are cheap. These are the files behind the claims — the architecture, the threat model, two load-test runs, and the decisions that cost something."
+          aside={<span className="mono section-head__meta">{String(ARTIFACTS.length).padStart(2, '0')} FILES · READ_ONLY</span>}
         />
 
         <Reveal className="artifact-shell">

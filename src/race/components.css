@@ -1475,6 +1475,109 @@
   border-top: 1px solid var(--line-2);
 }
 
+/* Lab + archive strip — honest scope, not a fourth flagship */
+.project-extras {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 1px;
+  margin-top: 1.6rem;
+  border: 1px solid var(--line);
+  background: var(--line);
+}
+
+.project-extra {
+  padding: clamp(1.1rem, 2.4vw, 1.6rem);
+  background: var(--bg-2);
+}
+
+.project-extra--archive {
+  background: var(--bg);
+}
+
+.project-extra__head {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 0.7rem;
+  border-bottom: 1px solid var(--line);
+  color: var(--red-text);
+  font-size: 8px;
+  letter-spacing: 0.12em;
+}
+
+.project-extra--archive .project-extra__head {
+  color: var(--text-3);
+}
+
+.project-extra__note {
+  margin: 0.7rem 0 1rem;
+  color: var(--text-3);
+  font-size: 0.8rem;
+  line-height: 1.6;
+}
+
+.lab-card__top,
+.archive-card__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.lab-card__title,
+.archive-card__title {
+  color: var(--text);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.lab-card__meta {
+  display: block;
+  margin-top: 0.3rem;
+  color: var(--text-3);
+  font-size: 8px;
+  letter-spacing: 0.08em;
+}
+
+.lab-card__line,
+.archive-card__line {
+  margin-top: 0.6rem;
+  color: var(--text-2);
+  font-size: 0.83rem;
+  line-height: 1.65;
+}
+
+.lab-card__honest {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.45rem;
+  margin: 0.75rem 0 0.9rem;
+  padding: 0.65rem 0.75rem;
+  border-left: 2px solid var(--gold);
+  background: var(--gold-soft);
+  color: var(--text-2);
+  font-size: 0.78rem;
+  line-height: 1.55;
+}
+
+.lab-card__honest svg {
+  flex: none;
+  margin-top: 0.15rem;
+  color: var(--gold-text);
+}
+
+.archive-card__meta {
+  color: var(--text-3);
+  font-size: 8px;
+  letter-spacing: 0.1em;
+}
+
+@media (max-width: 860px) {
+  .project-extras {
+    grid-template-columns: 1fr;
+  }
+}
+
 .project {
   border-bottom: 1px solid var(--line);
 }
@@ -2723,6 +2826,12 @@
 
 .cert__link:hover {
   color: var(--red-text);
+}
+
+.cert__link--pending,
+.cert__link--pending:hover {
+  color: var(--text-3);
+  opacity: 0.7;
 }
 
 .certs__note {
@@ -4642,3 +4751,22 @@
   }
 }
 
+
+/* -- Signature headline sizing -------------------------------------
+   The signature is four display lines, so the size is capped to keep
+   each line intact instead of wrapping into a ragged stack. */
+.hero__title {
+  font-size: clamp(2.2rem, 3.85vw, 3.55rem);
+}
+
+@media (max-width: 980px) {
+  .hero__title {
+    font-size: clamp(2.5rem, 7vw, 3.6rem);
+  }
+}
+
+@media (max-width: 560px) {
+  .hero__title {
+    font-size: clamp(1.9rem, 8.6vw, 2.4rem);
+  }
+}
