@@ -891,6 +891,11 @@
   animation: pulse-dot 2.4s ease-in-out infinite;
 }
 
+.telemetry__live.is-static .telemetry__live-dot {
+  animation: none;
+  opacity: 0.7;
+}
+
 .telemetry__module {
   margin-left: auto;
   color: var(--text-2);
@@ -2072,6 +2077,50 @@
 .arch__block {
   border: 1px solid var(--line);
   background: var(--bg-2);
+}
+
+.arch__filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--line);
+  background: var(--bg-2);
+}
+
+.arch__filters-label {
+  margin-right: 0.25rem;
+  color: var(--text-3);
+  font-size: 7.5px;
+  letter-spacing: 0.1em;
+}
+
+.arch__filter {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  column-gap: 0.45rem;
+  row-gap: 0.05rem;
+  padding: 0.3rem 0.5rem;
+  border: 1px solid var(--line);
+}
+
+.arch__filter-order {
+  grid-row: 1 / span 2;
+  color: var(--text-3);
+  font-size: 7.5px;
+}
+
+.arch__filter-name {
+  color: var(--text-2);
+  font-size: 9px;
+}
+
+.arch__filter-detail {
+  grid-column: 2;
+  color: var(--text-3);
+  font-size: 7.5px;
 }
 
 .arch__pipeline-head {
@@ -4326,7 +4375,10 @@
   }
 
   .project__status {
-    display: none;
+    display: inline-flex;
+    grid-column: 3 / -1;
+    justify-self: start;
+    margin-top: 0.4rem;
   }
 
   .project__subtitle {
@@ -4567,6 +4619,10 @@
 
   .project__priority {
     display: none;
+  }
+
+  .project__status {
+    grid-column: 2 / -1;
   }
 
   .project__title {

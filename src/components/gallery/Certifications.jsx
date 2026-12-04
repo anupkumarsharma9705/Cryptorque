@@ -47,7 +47,7 @@ const certs = [
     description:
       "Learned how vulnerabilities are identified, scored (CVSS), and mitigated in software systems — directly applicable to writing more secure backend code.",
     topics: ["CVSS Scoring", "Vulnerability Lifecycle", "Patch Management", "Risk Assessment"],
-    url: "https://drive.google.com/file/d/1d7drQKIwh_prIMIRL03IkmD3OLOyoMyt/view?usp=sharing",
+    url: null, // No public certificate link was issued.
   },
   {
     id: "grc",
@@ -59,7 +59,7 @@ const certs = [
     description:
       "Knowledge of GRC frameworks and data privacy principles applicable to secure backend system design and API data handling.",
     topics: ["GRC Frameworks", "GDPR Awareness", "Data Privacy", "Risk Management"],
-    url: "https://drive.google.com/file/d/1d7drQKIwh_prIMIRL03IkmD3OLOyoMyt/view?usp=sharing",
+    url: null, // No public certificate link was issued.
   },
 ];
 

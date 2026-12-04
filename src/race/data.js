@@ -21,7 +21,7 @@ export const PROFILE = {
   status: 'Open to full-time, contract, and freelance work',
   availability: 'Full-time · Contract · Freelance — Hyderabad / Remote',
   version: '2.2.0',
-  clearance: 'JAVA 21 · SPRING BOOT 3 · POSTGRESQL · REDIS',
+  clearance: 'JAVA 21 · SPRING BOOT 4 · POSTGRESQL · REDIS',
 };
 
 export const NAV = [
@@ -43,26 +43,27 @@ export const HERO = {
     { text: 'builds like', tone: 'accent' },
     { text: 'a race team.', tone: 'muted' },
   ],
-  sub: 'Java 21 and Spring Boot 3, pointed at money movement and identity. I work where the failure path is the feature: idempotent payments, fail-closed admission, audit trails that survive a bad deploy. Three systems, 862 backend tests, and every number below has a commit behind it.',
+  sub: 'Java 21 and Spring Boot 4, pointed at money movement and identity. I work where the failure path is the feature: idempotent payments, fail-closed admission, audit trails that survive a bad deploy. Three systems, 864 tests run and 855 passing, 9 opt-in skips counted honestly. Every performance number below has a committed artifact behind it.',
   primaryCta: 'Read the case studies',
   secondaryCta: 'Open command palette',
   meta: [
     { label: 'BASE', value: 'Hyderabad, IN' },
     { label: 'STATUS', value: 'Open to work' },
-    { label: 'CORE', value: 'Java 21 · Spring 3' },
+    { label: 'CORE', value: 'Java 21 · Spring 4' },
   ],
   telemetry: {
     title: 'FIN_GATEWAY',
     state: 'CAPACITY_EVIDENCE',
+    live: false,
     run: 'K6 // 500 RPS SAMPLED',
     primary: '9.1',
     primaryUnit: 'ms',
-    primaryLabel: 'P95 AT 500 RPS',
-    primaryNote: 'p99 22.0 ms · 349 tests · 16/16 chaos',
+    primaryLabel: 'STEADY-STATE P95 · 500 RPS / 60 S',
+    primaryNote: 'steady p99 22.0 ms · 342/351 pass · 16/16 chaos',
     metrics: [
-      { label: 'THROUGHPUT', value: '500', unit: 'rps' },
-      { label: 'P99', value: '22.0', unit: 'ms' },
-      { label: 'TESTS', value: '349', unit: 'pass' },
+      { label: 'RATE HELD', value: '500', unit: 'rps · 60 s' },
+      { label: 'P99', value: '22.0', unit: 'ms steady' },
+      { label: 'TESTS', value: '342/351', unit: 'pass/run' },
       { label: 'CHAOS', value: '16/16', unit: 'held' },
     ],
     distLabel: 'P95_BY_PROFILE',
@@ -76,19 +77,19 @@ export const HERO = {
     log: [
       { status: 'ok', text: 'oauth2 client credentials verified' },
       { status: 'ok', text: 'fail-closed: redis down → 503' },
-      { status: 'ok', text: '349 tests · 0 failures' },
+      { status: 'ok', text: '351 tests run · 342 pass · 9 opt-in skips' },
       { status: 'ok', text: '16/16 chaos scenarios held' },
       { status: 'ok', text: 'audit: security events never sampled' },
     ],
     source: 'SOURCE: CAPACITY.MD · ADR-001',
-    period: '2026-11-19 · 12 vCPU / 16 GB · Docker',
+    period: 'RUN 2026-11-18 · 12 vCPU / 16 GB · Docker',
   },
 };
 
 export const SPECS = [
   {
     label: 'PRIMARY RUNTIME',
-    value: 'Java 21 · Spring Boot 3 · Spring Security 6',
+    value: 'Java 21 · Spring Boot 4.1.2 · Security 7.1.2 · SFTG: Boot 3.4.11',
     tag: 'CORE',
     color: 'red',
   },
@@ -106,7 +107,7 @@ export const SPECS = [
   },
   {
     label: 'PROOF',
-    value: '349 + 386 + 127 backend tests · k6 saturation · chaos drills',
+    value: '864 run / 855 pass / 9 skipped · k6 500 rps · chaos drills',
     tag: 'APPLIED',
     color: 'cyan',
   },
@@ -128,7 +129,7 @@ export const PRINCIPLES = [
   {
     index: '01',
     title: 'Measure first',
-    body: 'If it is not a load test, a chaos run, or an audit row, it is a guess. Every number on this page has a commit behind it.',
+    body: 'If it is not a load test, a chaos run, or an audit row, it is a guess. Every performance number on this page has a committed artifact behind it.',
   },
   {
     index: '02',
@@ -149,8 +150,8 @@ export const PRINCIPLES = [
 
 export const CURRENTLY = [
   { label: 'READING', value: 'Designing Data-Intensive Applications' },
-  { label: 'STUDYING', value: 'Kubernetes fundamentals · OpenTelemetry' },
-  { label: 'NEXT BUILD', value: 'Leash — multi-tenant policy and API rate limiting' },
+  { label: 'STUDYING', value: 'Kubernetes validation (manifests exist; no live cluster yet) · OpenTelemetry' },
+  { label: 'NEXT BUILD', value: 'FinGateway — tamper-evident audit chain' },
 ];
 
 export const STACK = [
@@ -163,8 +164,8 @@ export const STACK = [
     evidence: 'FinGateway · Leash · SFTG',
     skills: [
       { name: 'Java 21', note: 'Records, collections, exception discipline, concurrency basics' },
-      { name: 'Spring Boot 3', note: 'REST controllers, DI, profiles, actuator health' },
-      { name: 'Spring Security 6', note: 'Filter chains, OAuth2 resource server, method security' },
+      { name: 'Spring Boot 4.1', note: 'Boot 4.1.2 on FinGateway and Leash; SFTG on 3.4.11' },
+      { name: 'Spring Security 7.1', note: 'Security 7.1.2 on the Boot 4 projects; Security 6 on SFTG' },
       { name: 'Spring Data JPA', note: 'Entities, JPQL, transaction boundaries' },
       { name: 'REST contract design', note: 'Status codes, RFC 7807 errors, pagination' },
     ],
@@ -180,7 +181,7 @@ export const STACK = [
       { name: 'PostgreSQL 16', note: 'Row locks, budget aggregates, Flyway migrations' },
       { name: 'MySQL 8', note: 'Schema design, indexing, batched writes' },
       { name: 'Redis 7', note: 'Atomic Lua scripts, GCRA limits, idempotency state' },
-      { name: 'SQL', note: 'Aggregation, window semantics, isolation awareness' },
+      { name: 'SQL', note: 'Aggregation, indexing, isolation awareness' },
       { name: 'Flyway', note: 'Versioned migrations, prod-profile guards' },
     ],
   },
@@ -209,11 +210,12 @@ export const STACK = [
     evidence: 'FinGateway · Leash · SFTG',
     skills: [
       { name: 'Docker', note: 'Multi-stage builds, non-root, read-only rootfs' },
-      { name: 'Testcontainers', note: 'Real PostgreSQL in the Leash test suite' },
+      { name: 'Testcontainers', note: 'Real PostgreSQL in Leash; MySQL in SFTG, 9 tests now run in CI' },
       { name: 'GitHub Actions', note: 'CI gates, JaCoCo thresholds, smoke jobs' },
       { name: 'k6', note: 'Saturation profiles with captured artifacts' },
-      { name: 'JUnit 5 · Mockito · WireMock', note: 'Unit, slice, and HTTP contract tests' },
+      { name: 'JUnit 6 / 5 · Mockito · WireMock', note: 'Jupiter 6.0.3 on Boot 4; JUnit 5 on SFTG' },
       { name: 'Chaos drills', note: 'Kill Redis or MySQL, assert the fail-closed path' },
+      { name: 'Observability', note: 'Micrometer counters, Prometheus dumps, structured logs' },
       { name: 'Maven · Git', note: 'Build lifecycle, branching, pull requests' },
     ],
   },
@@ -230,7 +232,6 @@ export const STACK = [
       { name: 'DSA', note: 'Arrays, maps, complexity awareness' },
       { name: 'Networking', note: 'HTTP, TLS, status codes, proxy hops' },
       { name: 'Linux basics', note: 'Shell, processes, ports, logs' },
-      { name: 'Observability', note: 'Micrometer counters, Prometheus dumps, structured logs' },
     ],
   },
 ];
@@ -250,9 +251,9 @@ export const PROJECTS = [
     status: 'VALIDATION BUILD',
     tagline: 'OAuth2 to audit row: every request is authenticated, scored, and recorded before business logic sees it.',
     metrics: [
-      { label: 'THROUGHPUT', value: '500', unit: 'rps' },
-      { label: 'P95', value: '9.1', unit: 'ms' },
-      { label: 'TESTS', value: '349', unit: 'pass' },
+      { label: 'RATE HELD', value: '500', unit: 'rps · 60 s' },
+      { label: 'P95', value: '9.1', unit: 'ms steady' },
+      { label: 'TESTS', value: '342', unit: 'of 351 pass' },
       { label: 'CHAOS', value: '16/16', unit: 'held' },
     ],
     problem:
@@ -260,14 +261,14 @@ export const PROJECTS = [
     architecture:
       'Two Spring Boot services. fintech-gateway (:8081) runs five filters, then an eight-step admission pipeline; fintech-backend (:8080) is the protected API. Redis holds the blacklist, trust tier, tenant+client quota, abuse ceiling and idempotency claims — resolved in one atomic Lua script. MySQL holds a sampled audit trail with Flyway-managed schema. The stack runs on Docker Compose with health-check-ordered startup and non-root, read-only containers.',
     stages: [
-      'Request id + security headers',
-      'OAuth2 client credentials',
-      'Tenant claim binding',
-      'GCRA quota + abuse ceiling',
-      'Method allowlist + body limits',
-      'WAF normalisation',
-      'Risk score → allow / throttle / block',
-      'Idempotency claim → proxy → audit',
+      'Tenant claim — signed claim · 403 on X-Tenant-Id mismatch',
+      'Caller IP — X-Forwarded-For only if TRUST_PROXY=true',
+      'Redis admission — blacklist · trust · quota · abuse in one Lua script',
+      'Method allowlist — 405 before any body is read',
+      'Body + WAF — buffer to MAX_BODY_BYTES · 3-pass normalise · inspect',
+      'Risk score — allow / throttle / block',
+      'Idempotency — 3-state claim · replay · 409 on race',
+      'Proxy + audit — upstream · release claim · async audit row · metrics',
     ],
     implementation: [
       'OAuth2 client-credentials JWTs validated locally against JWKS; the tenant comes from a signed claim, and a mismatched X-Tenant-Id is rejected with 403.',
@@ -281,18 +282,20 @@ export const PROJECTS = [
       'An HTTP InputStream can only be read once. Inspection consumed the body and the proxy had nothing left — fixed with a CachedBodyRequestWrapper that stores bytes on first read and replays them.',
       'Every k6 virtual user shared one IP, so the gateway blacklisted its own load test within seconds. Fixed by raising thresholds through environment variables for the run, then restoring production values.',
       'The response wrapper emitted duplicate chunked Transfer-Encoding headers that k6 rejected. Fixed by returning byte[] with an explicit Content-Length from the controller.',
-      'At the 20k req/s design target, one audit row per request is ~1.7B rows/day before indexes. ADR-001 samples only clean ALLOW traffic and proves the never-sample list with unit tests that assert no extra Redis or database call on the request path.',
+      'At the planned T4 target of 20,000 req/s — a hypothesis in SCALING-PLAN.md, not a measured result — one audit row per request is ~1.7B rows/day before indexes. ADR-001 samples only clean ALLOW traffic and proves the never-sample list with unit tests that assert no extra Redis or database call on the request path.',
     ],
     limits: [
       'Validation build, not generally available. The evidence export is runtime evidence, not PCI-DSS, RBI or NPCI attestation — control mapping and sign-off stay operator obligations.',
       'The regex WAF with normalisation is bounded, not a managed WAF. Encoded or novel payloads can still get through; a production deployment terminates at a real WAF.',
       'Identity is IP-based for the abuse ceiling. X-Forwarded-For is ignored unless TRUST_PROXY=true, so multi-proxy deployments need explicit configuration.',
-      'Single-host Docker Compose. No multi-region, no HA failover story, and no external penetration test has been run.',
+      'Single-host Docker Compose benchmark. No multi-region, no HA failover story, and no external penetration test.',
+      'Kubernetes manifests (3 replicas, HPA 3–12, PDB, NetworkPolicy, dev/prod overlays) render in the repo but have not been applied to a live cluster. Treat them as unvalidated.',
+      'The release workflow (CycloneDX SBOM, multi-arch GHCR, cosign keyless, SLSA provenance) is implemented but has not been exercised by a tag.',
     ],
     tech: [
       'Java 21',
-      'Spring Boot 3.2',
-      'Spring Security 6',
+      'Spring Boot 4.1.2',
+      'Spring Security 7.1.2',
       'Spring Data Redis',
       'Spring Data JPA',
       'MySQL 8',
@@ -301,10 +304,10 @@ export const PROJECTS = [
       'Docker Compose',
       'Nginx',
       'k6',
-      'JUnit 5',
+      'JUnit 6',
     ],
-    repo: 'https://github.com/anupkumarsharma9705/FinGateway',
-    note: '500 rps sampled read · p95 9.1 ms / p99 22.0 ms · 349 tests · 16/16 chaos · commit 52087a3. Validation build — runtime evidence, not a certification.',
+    repo: 'https://github.com/anupkumarsharma9705/fintech-api-gateway',
+    note: '60 s hold at 500 rps · steady p95 9.1 / p99 22.0 ms · 351 run / 342 pass / 9 opt-in skips · 16/16 chaos · commit 52087a3. Validation build — runtime evidence, not a certification.',
     expandedByDefault: true,
   },
   {
@@ -318,8 +321,8 @@ export const PROJECTS = [
     status: 'SANDBOX ONLY',
     tagline: 'The agent asks to pay. A separate process it cannot edit decides whether it may.',
     metrics: [
-      { label: 'TESTS', value: '386', unit: 'pass' },
-      { label: 'POLICY COVERAGE', value: '97.5', unit: '% line' },
+      { label: 'TESTS', value: '386/386', unit: 'pass/run' },
+      { label: 'POLICY COVERAGE', value: '97.5', unit: '% line · policy pkg' },
       { label: 'DECISIONS', value: '03', unit: 'approve · escalate · deny' },
       { label: 'LEDGER', value: 'APPEND', unit: 'only' },
     ],
@@ -338,7 +341,7 @@ export const PROJECTS = [
       'Signed webhook → state machine',
     ],
     implementation: [
-      'A pure policy engine evaluates a weekly USD budget, a payee allow-list, an auto-approve threshold, and a hard per-payment cap. It has no I/O, which is why the policy branch coverage is measurable.',
+      'A pure policy engine evaluates a weekly USD budget, a payee allow-list, an auto-approve threshold, and a hard per-payment cap. It has no I/O, which is why policy line coverage is measurable and scoped to com/leash/policy/**.',
       'Commit the decision, then call PayPal. A transient PayPal failure leaves the payment APPROVED and the reconciler retries with the payment id as the PayPal idempotency key; a definitive 4xx marks it FAILED.',
       'Approving an escalation re-runs the entire policy against the current budget rather than trusting the earlier decision, so a second approval cannot spend money the first one already reserved.',
       'Append-only ledger: every request, decision, reservation, submission, and status change is a new row, and out-of-order webhook events cannot regress a terminal state.',
@@ -359,12 +362,13 @@ export const PROJECTS = [
     ],
     tech: [
       'Java 21',
-      'Spring Boot 3.3',
+      'Spring Boot 4.1.2',
+      'Spring Security 7.1',
       'PostgreSQL 16',
       'Flyway',
       'Testcontainers',
       'WireMock',
-      'JUnit 5',
+      'JUnit 6',
       'React',
       'AG Grid',
       'Vite',
@@ -373,7 +377,7 @@ export const PROJECTS = [
       'MIT',
     ],
     repo: 'https://github.com/anupkumarsharma9705/Leash',
-    note: '386 tests · 97.5% line coverage (115/118) against a 90% JaCoCo gate · Spotless clean across 213 Java files. Sandbox only: no live payout, no live webhook.',
+    note: '386 run / 386 pass / 0 skipped · 97.5% line coverage (115/118) for com/leash/policy/** only, against a 90% scoped gate · Spotless clean across 213 Java files. Sandbox only: no live payout, no live webhook.',
   },
   {
     id: 'sftg',
@@ -386,9 +390,9 @@ export const PROJECTS = [
     status: 'COMPLETE',
     tagline: 'Expiring, revocable share links — and a scanner that decides whether the file is safe to store at all.',
     metrics: [
-      { label: 'TESTS', value: '127', unit: 'pass' },
-      { label: 'LINE COVERAGE', value: '90.1', unit: '%' },
-      { label: 'BRANCH', value: '76.6', unit: '%' },
+      { label: 'TESTS', value: '127/127', unit: 'pass/run' },
+      { label: 'LINE COVERAGE', value: '90.4', unit: '%' },
+      { label: 'BRANCH', value: '81.0', unit: '%' },
       { label: 'DOWNLOAD CAP', value: '05', unit: 'per link' },
     ],
     problem:
@@ -424,7 +428,7 @@ export const PROJECTS = [
     ],
     tech: [
       'Java 21',
-      'Spring Boot 3',
+      'Spring Boot 3.4.11',
       'Spring Security 6',
       'JJWT 0.11.5',
       'Bucket4j 8.15',
@@ -437,7 +441,7 @@ export const PROJECTS = [
       'JUnit 5 · Mockito',
     ],
     repo: 'https://github.com/anupkumarsharma9705/Secure-File-Transfer-Gateway',
-    note: '127 tests · 90.1% line / 76.6% branch · contract, integration, and smoke jobs in CI. No frontend tests, by design.',
+    note: '127 run / 127 pass / 0 skipped · 90.4% line / 81.0% branch · contract, integration, and smoke jobs in CI. The 9 integration tests now run in CI against a MySQL service (Testcontainers locally).',
   },
 ];
 
@@ -476,18 +480,25 @@ export const ARTIFACTS = [
     id: 'architecture',
     file: 'ARCHITECTURE.MD',
     title: 'SYSTEM ARCHITECTURE',
-    subtitle: 'FinGateway — five filters, eight-step admission pipeline',
+    subtitle: 'FinGateway — five servlet filters, then eight admission steps',
     type: 'architecture',
-    pipelineLabel: '8-STEP ADMISSION PIPELINE',
+    pipelineLabel: 'REQUESTLOGGINGFILTER · 8-STEP ADMISSION',
+    filters: [
+      { order: 'HIGHEST', name: 'RequestIdFilter', detail: 'X-Request-Id · MDC' },
+      { order: '1', name: 'SecurityHeadersFilter', detail: 'HSTS · CSP · no-sniff' },
+      { order: '2', name: 'InternalOpsAuthFilter', detail: 'X-Internal-Ops-Key' },
+      { order: '3', name: 'ClientAuthFilter', detail: 'OAuth2 JWT · tenant · scopes' },
+      { order: '4', name: 'RequestLoggingFilter', detail: 'runs steps 1–8' },
+    ],
     stages: [
-      { n: '01', name: 'Request id', detail: 'Validate · MDC' },
-      { n: '02', name: 'Headers', detail: 'HSTS · CSP · no-sniff' },
-      { n: '03', name: 'Client auth', detail: 'OAuth2 JWT · tenant claim' },
-      { n: '04', name: 'Quota', detail: 'GCRA · atomic Lua' },
-      { n: '05', name: 'Method + body', detail: '405 · 413 · 415' },
-      { n: '06', name: 'WAF normalise', detail: '3 passes' },
-      { n: '07', name: 'Risk score', detail: 'allow / throttle / block' },
-      { n: '08', name: 'Idempotency', detail: '3-state · 409 on race' },
+      { n: '01', name: 'Tenant claim', detail: 'signed claim · 403 mismatch' },
+      { n: '02', name: 'Caller IP', detail: 'XFF only if TRUST_PROXY' },
+      { n: '03', name: 'Redis admission', detail: 'blacklist · trust · quota' },
+      { n: '04', name: 'Method allowlist', detail: '405 before body' },
+      { n: '05', name: 'Body + WAF', detail: 'buffer · 3 passes · inspect' },
+      { n: '06', name: 'Risk score', detail: 'allow / throttle / block' },
+      { n: '07', name: 'Idempotency', detail: '3-state · 409 on race' },
+      { n: '08', name: 'Proxy + audit', detail: 'upstream · async audit' },
     ],
     backend: ['GatewayController', 'Service', 'Repository', 'MySQL 8'],
     stores: [
@@ -495,6 +506,7 @@ export const ARTIFACTS = [
       { name: 'MySQL audit', detail: 'sampled rows + compliance export' },
     ],
     notes: [
+      'The first four filters sit in front of RequestLoggingFilter; the eight admission steps run inside it.',
       'Gateway :8081 admits; the protected API :8080 never sees an unvalidated request.',
       'Blacklist, trust tier, tenant quota and abuse ceiling resolve in one atomic Redis script.',
       'No INSERT runs on a Tomcat thread — the audit buffer owns the write path.',
@@ -509,33 +521,45 @@ export const ARTIFACTS = [
     type: 'threats',
     headers: ['THREAT', 'VECTOR', 'CONTROL', 'STAGE'],
     rows: [
-      ['Spoofing', 'Forged or replayed JWT', 'OAuth2 client credentials · local JWKS validation · short TTL · audience check', '03'],
-      ['Tampering', 'Header or origin spoofing', 'X-Forwarded-For ignored unless TRUST_PROXY=true · malformed values fall back to socket IP', '04'],
+      ['Spoofing', 'Forged or replayed JWT', 'OAuth2 client credentials · local JWKS validation · short TTL · audience check', 'FILTER 3'],
+      ['Tampering', 'Header or origin spoofing', 'X-Forwarded-For ignored unless TRUST_PROXY=true · malformed values fall back to socket IP', '02'],
       ['Repudiation', '“I never called that endpoint”', 'Audit row with request id + client_id · security events never sampled', '08'],
-      ['Info disclosure', 'Stack traces / debug surface', 'RFC 7807 handler · no debug in prod · security headers', '02'],
-      ['Denial of service', 'Quota exhaustion / window burst', 'Tenant+client GCRA · tenant+IP ceiling · 429 with Retry-After', '04'],
-      ['Elevation', 'Cross-tenant access', 'Tenant bound to a signed claim · mismatched X-Tenant-Id → 403', '03'],
-      ['Injection', 'SQLi / XSS / traversal / command', 'Three-pass normalisation, then detection before the proxy', '06'],
-      ['Replay', 'Duplicate payment', 'Three-state idempotency claim · 409 on a concurrent duplicate', '08'],
+      ['Info disclosure', 'Stack traces / debug surface', 'RFC 7807 handler · no debug in prod · security headers', 'FILTER 1'],
+      ['Denial of service', 'Quota exhaustion / window burst', 'Tenant+client GCRA · tenant+IP ceiling · 429 with Retry-After', '03'],
+      ['Elevation', 'Cross-tenant access', 'Tenant bound to a signed claim · mismatched X-Tenant-Id → 403', '01'],
+      ['Injection', 'SQLi / XSS / traversal / command', 'Three-pass normalisation, then detection before the proxy', '05'],
+      ['Replay', 'Duplicate payment', 'Three-state idempotency claim · 409 on a concurrent duplicate', '07'],
     ],
-    meta: { threats: 8, mitigated: 8, residual: 'NOT ZERO' },
+    statuses: [
+      { label: 'MITIGATED', color: 'green' },
+      { label: 'MITIGATED', color: 'green' },
+      { label: 'PARTIAL', color: 'gold' },
+      { label: 'MITIGATED', color: 'green' },
+      { label: 'MITIGATED', color: 'green' },
+      { label: 'MITIGATED', color: 'green' },
+      { label: 'PARTIAL', color: 'gold' },
+      { label: 'PARTIAL', color: 'gold' },
+    ],
+    meta: { threats: 8, mitigated: 5, partial: 3, residual: 'NOT ZERO' },
+    residualNote:
+      'Residual risk: the audit log is application-append-only, not tamper-evident; regex detection over normalised input is bypassable; idempotency stops duplicate effects but is not full nonce/timestamp replay protection.',
   },
   {
     id: 'capacity',
     file: 'CAPACITY.MD',
     title: 'CAPACITY EVIDENCE',
-    subtitle: 'k6 — sustained sampled read at 500 rps',
+    subtitle: 'k6 — 60 s sampled read at 500 rps',
     type: 'k6',
     jsonFile: 'capacity-summary.json',
     summary: [
-      { label: 'RATE', value: '500 rps' },
-      { label: 'P95', value: '9.1 ms' },
-      { label: 'P99', value: '22.0 ms' },
+      { label: 'RATE', value: '500 rps · 60 s' },
+      { label: 'P95', value: '9.1 ms steady' },
+      { label: 'P99', value: '22.0 ms steady' },
       { label: 'ERROR RATE', value: '0.00%' },
       { label: 'HOST', value: '12 vCPU / 16 GB' },
       { label: 'GATEWAY', value: '2 CPU / 1 GiB' },
       { label: 'COMMIT', value: '52087a3' },
-      { label: 'RUN', value: '2026-11-19' },
+      { label: 'RUN', value: '2026-11-18' },
     ],
     json: {
       run: 'capacity-read-saturated-500rps-20261118-132910',
@@ -549,9 +573,9 @@ export const ARTIFACTS = [
     },
     thresholdLabel: 'MEASURED_CHECKS',
     thresholds: [
-      { name: 'Sustained rate', rule: 'sampled read, steady state', actual: '500 rps' },
-      { name: 'p95', rule: 'gateway + Redis + MySQL', actual: '9.1 ms' },
-      { name: 'p99', rule: 'gateway + Redis + MySQL', actual: '22.0 ms' },
+      { name: 'Sustained rate', rule: 'sampled read · 60 s hold', actual: '500 rps' },
+      { name: 'p95', rule: 'steady-state · gateway + Redis + MySQL', actual: '9.1 ms' },
+      { name: 'p99', rule: 'steady-state · gateway + Redis + MySQL', actual: '22.0 ms' },
       { name: 'http_req_failed', rule: 'no failed requests', actual: '0.00%' },
     ],
     scenarioLabel: 'OTHER_PROFILES',
@@ -559,11 +583,11 @@ export const ARTIFACTS = [
     scenarios: [
       { name: 'Health @ 1,000 rps', detail: 'p95 4.2 ms', width: '46%', color: 'muted' },
       { name: 'WAF clean @ 500 rps', detail: 'p95 4.4 ms · 0 audit drops', width: '48%', color: 'red' },
-      { name: 'Soak @ 400 rps · 1 h', detail: 'p95 6.2 ms', width: '68%', color: 'gold' },
+      { name: 'Soak @ 400 rps · 1 h', detail: 'p95 6.2 ms · p99 2.2 s', width: '68%', color: 'gold' },
       { name: 'Read @ 500 rps', detail: 'p95 9.1 ms · p99 22.0 ms', width: '100%', color: 'cyan' },
     ],
     footnote:
-      'One host, Docker Desktop, a 2 CPU / 1 GiB gateway container. Reproducible benchmark, not a production SLA — and not a multi-region claim.',
+      'One host, Docker Desktop, a 2 CPU / 1 GiB gateway container, 60 s hold at 500 rps. The 1-hour soak held p95 6.2 ms but produced a 2.2 s p99 tail; it is reported, not hidden. Reproducible benchmark, not a production SLA — and not a multi-region claim.',
   },
   {
     id: 'attack-mix',
@@ -605,7 +629,7 @@ export const ARTIFACTS = [
     ],
     footnote:
       'Curated payload set, not a WAF benchmark. 3/3 means the three classes in this script were caught — not that detection is exhaustive.',
-    meta: { reportUrl: '/k6-report.html' },
+    meta: { vus: 50, requests: '6,296', errors: '0.00%' },
   },
   {
     id: 'adr-log',
@@ -618,9 +642,9 @@ export const ARTIFACTS = [
         id: 'ADR-001',
         title: 'Sample clean ALLOW traffic; never sample security evidence',
         status: 'ACCEPTED',
-        date: '2026-11-17',
+        date: '2026-11-16',
         context:
-          'One audit row per request at the 20k req/s design target is ~1.7B rows/day before indexes. The database becomes the bottleneck long before the gateway does, but dropping records silently is worse than no sampling: it creates false confidence.',
+          'One audit row per request at the planned T4 target of 20,000 req/s (a hypothesis, not a measurement) is ~1.7B rows/day before indexes. The database becomes the bottleneck long before the gateway does, but dropping records silently is worse than no sampling: it creates false confidence.',
         decision:
           'Sample only clean ALLOW traffic. Persist every BLOCK, every auth failure, every payment path, every idempotency interaction and every trust-tier mutation at 100%. Derive the sample deterministically from a salted request id, expose sampled/sampleRate on every compliance response, and default to 1.0 with a prod floor of 0.01.',
         consequences:
@@ -630,7 +654,7 @@ export const ARTIFACTS = [
         id: 'DEC-002',
         title: 'GCRA as the default limiter, sorted-set fallback for exact semantics',
         status: 'ACCEPTED',
-        date: '2026-11-18',
+        date: 'DERIVED',
         context:
           'A fixed window is exploitable at the boundary: 11:59 and 12:00 allow a double burst. A sorted set gives exact window semantics but keeps O(log N) state per caller.',
         decision:
@@ -642,7 +666,7 @@ export const ARTIFACTS = [
         id: 'DEC-003',
         title: 'Commit the idempotency claim before the upstream call',
         status: 'ACCEPTED',
-        date: '2026-11-17',
+        date: 'DERIVED',
         context:
           'A payment retry must not charge twice. An HTTP body can only be read once, and two concurrent requests can both pass a naive isProcessed check.',
         decision:
@@ -654,7 +678,7 @@ export const ARTIFACTS = [
         id: 'DEC-004',
         title: 'Fail closed when Redis, JWKS, or the trust store is unavailable',
         status: 'ACCEPTED',
-        date: '2026-11-18',
+        date: 'DERIVED',
         context:
           'The easy default under dependency failure is to allow the request so the service stays up. For an admission gateway that inverts the entire control.',
         decision:
@@ -664,6 +688,8 @@ export const ARTIFACTS = [
       },
     ],
     meta: { total: 4, accepted: 4, proposed: 0, deprecated: 0 },
+    footnote:
+      'ADR-001 is the committed record in docs/adr/. DEC-002–DEC-004 are derived from the README, configuration, and commit history; they are not separately signed records, so no precise decision date is claimed.',
   },
 ];
 
@@ -747,36 +773,12 @@ export const CERTS = [
     url: 'https://drive.google.com/file/d/1d7drQKIwh_prIMIRL03IkmD3OLOyoMyt/view?usp=sharing',
     color: 'red',
   },
-  {
-    id: 'vuln',
-    category: 'SECURITY',
-    issuer: 'IBM SkillsBuild',
-    title: 'Vulnerability Management',
-    year: '2025',
-    description:
-      'How vulnerabilities are identified, scored with CVSS, and mitigated — applied to writing safer backend code and reading SCA output.',
-    topics: ['CVSS scoring', 'Vulnerability lifecycle', 'Risk assessment'],
-    url: null,
-    color: 'red',
-  },
-  {
-    id: 'grc',
-    category: 'COMPLIANCE',
-    issuer: 'IBM SkillsBuild',
-    title: 'Governance, Risk, Compliance & Data Privacy',
-    year: '2025',
-    description:
-      'GRC frameworks and data-privacy principles applied to secure backend design and API data handling.',
-    topics: ['GRC frameworks', 'GDPR awareness', 'Data privacy'],
-    url: null,
-    color: 'gold',
-  },
 ];
 
-export const CERT_FILTERS = ['ALL', 'DEVELOPMENT', 'SECURITY', 'COMPLIANCE'];
+export const CERT_FILTERS = ['ALL', 'DEVELOPMENT', 'SECURITY'];
 
 export const CERTS_NOTE =
-  'Credentials open in a new tab. Three are linked; the two IBM SkillsBuild certificates are available on request — no public link was issued.';
+  'Three credentials, each linked to its issued certificate. No unlinked certificate is presented as verified.';
 
 export const CHANNELS = [
   {

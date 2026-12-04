@@ -120,15 +120,15 @@ export default function Contact({ notify }) {
                 <span className="mono">AVAILABILITY // 2026</span>
                 <StatusDot color="green" pulse label="OPEN" />
               </div>
-              <h3 className="availability__title">Backend &amp; fintech roles</h3>
+              <h3 className="availability__title">Backend engineering — full-time, contract, or freelance</h3>
               <p className="availability__text">
-                Full-time · Hyderabad / Remote-friendly. I read every message myself —
-                no recruiting pipeline on the other side.
+                Full-time, contract, or freelance · Hyderabad / Remote-friendly. I read
+                every message myself — no recruiting pipeline on the other side.
               </p>
               <dl className="availability__meta">
                 <div>
                   <dt className="mono">ROLE</dt>
-                  <dd>Security-first backend</dd>
+                  <dd>Backend engineer · Java &amp; Spring</dd>
                 </div>
                 <div>
                   <dt className="mono">BASE</dt>
@@ -189,7 +189,7 @@ export default function Contact({ notify }) {
               </span>
               <div className="resume-card__copy">
                 <h3>Résumé available on request</h3>
-                <p>One-page PDF · backend and security focus.</p>
+                <p>One-page PDF · backend, payments, and failure behaviour.</p>
               </div>
               <Button
                 href={`mailto:${PROFILE.email}?subject=${encodeURIComponent(

@@ -13,6 +13,7 @@ export default function Projects({ onOpenArtifact }) {
   const [openId, setOpenId] = useState(
     PROJECTS.find((project) => project.expandedByDefault)?.id || PROJECTS[0]?.id,
   );
+  const flagshipCount = PROJECTS.filter((project) => project.priority === 'P0').length;
 
   const toggle = (id) => setOpenId((current) => (current === id ? null : id));
 
@@ -24,7 +25,7 @@ export default function Projects({ onOpenArtifact }) {
           label="SELECTED_WORK"
           title="Systems, not screenshots."
           description="Each project is a case study: the problem, the architecture, what broke, and the evidence that the fix held."
-          aside={<span className="mono section-head__meta">{String(PROJECTS.length).padStart(2, '0')} CASES · 01 FLAGSHIP</span>}
+          aside={<span className="mono section-head__meta">{String(PROJECTS.length).padStart(2, '0')} CASES · {String(flagshipCount).padStart(2, '0')} FLAGSHIPS</span>}
         />
 
         <div className="projects__list">
@@ -162,7 +163,7 @@ export default function Projects({ onOpenArtifact }) {
                                   variant="ghost"
                                   size="sm"
                                   icon={<Icons.Pulse size={14} />}
-                                  onClick={() => onOpenArtifact('load-test')}
+                                  onClick={() => onOpenArtifact('capacity')}
                                 >
                                   k6 evidence
                                 </Button>

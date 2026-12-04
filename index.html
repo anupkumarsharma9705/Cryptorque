@@ -7,7 +7,7 @@
     <title>Anup Kumar Sharma — Backend Engineer · Java &amp; Spring</title>
     <meta
       name="description"
-      content="Backend engineer in Hyderabad. Java 21, Spring Boot 3, PostgreSQL, Redis. Payments-grade APIs, idempotency, fail-closed admission. 862 backend tests and reproducible load-test evidence."
+      content="Backend engineer in Hyderabad. Java 21, Spring Boot 4, PostgreSQL, Redis. Payments-grade APIs, idempotency, fail-closed admission. 864 tests run, 855 passing, and reproducible load-test evidence."
     />
     <meta name="author" content="Anup Kumar Sharma" />
     <meta name="theme-color" content="#08090c" />
@@ -20,14 +20,14 @@
     <meta property="og:title" content="Anup Kumar Sharma — Backend Engineer · Java &amp; Spring" />
     <meta
       property="og:description"
-      content="Backend engineer who builds like a race team. Payments-grade APIs, idempotency, fail-closed admission. 862 backend tests, 16/16 chaos scenarios, 500 rps at p95 9.1 ms."
+      content="Backend engineer who builds like a race team. Payments-grade APIs, idempotency, fail-closed admission. 864 tests run / 855 passing, 16/16 chaos, 500 rps / 60 s at steady-state p95 9.1 ms."
     />
     <meta property="og:image" content="/race/blueprint-dark.webp" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Anup Kumar Sharma — Backend Engineer · Java &amp; Spring" />
     <meta
       name="twitter:description"
-      content="Fintech backend systems that assume every input is hostile. API gateways, request risk scoring, idempotency, and measured k6 evidence."
+      content="Backend engineer who builds like a race team. Payments-grade APIs, idempotency, fail-closed admission. 864 tests run / 855 passing, 16/16 chaos, 500 rps / 60 s at steady-state p95 9.1 ms."
     />
     <meta name="twitter:image" content="/race/blueprint-dark.webp" />
 
@@ -38,18 +38,9 @@
       rel="stylesheet"
     />
 
-    <script>
-      (function () {
-        try {
-          var saved = localStorage.getItem('aks-theme');
-          var theme = saved === 'light' ? 'light' : 'dark';
-          document.documentElement.setAttribute('data-theme', theme);
-          document.documentElement.style.colorScheme = theme;
-        } catch (error) {
-          document.documentElement.setAttribute('data-theme', 'dark');
-        }
-      })();
-    </script>
+    <!-- Blocking, same-origin theme bootstrap: prevents a light flash without
+         requiring an inline-script exception in the Content-Security-Policy. -->
+    <script src="/theme-init.js"></script>
 
     <script type="application/ld+json">
       {
@@ -92,9 +83,9 @@
         <h1 style="font-size: 1.5rem;">Anup Kumar Sharma — Backend Engineer · Java &amp; Spring</h1>
         <p>
           This portfolio needs JavaScript for the interactive modules. The short version:
-          I build Java 21 / Spring Boot 3 backend systems for payments and identity — idempotent
-          charges, fail-closed admission, and audit trails. Three shipped systems, 862 backend
-          tests, and load-test evidence you can reproduce.
+          I build Java 21 / Spring Boot 4 backend systems for payments and identity — idempotent
+          charges, fail-closed admission, and audit trails. Three end-to-end systems, 864 tests run
+          and 855 passing, and load-test evidence you can reproduce.
         </p>
         <p>
           Open to full-time, contract, and freelance work. Reach me at

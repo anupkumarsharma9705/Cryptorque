@@ -12,6 +12,20 @@ const metaLabel = (key) =>
 function ArchitectureArtifact({ artifact }) {
   return (
     <div className="artifact-stack">
+      {artifact.filters && (
+        <div className="arch__filters" aria-label="Servlet filter chain">
+          <span className="arch__filters-label mono">
+            FILTER CHAIN // {artifact.filters.length}
+          </span>
+          {artifact.filters.map((filter) => (
+            <span className="arch__filter" key={filter.name}>
+              <span className="arch__filter-order mono">{filter.order}</span>
+              <span className="arch__filter-name">{filter.name}</span>
+              <span className="arch__filter-detail mono">{filter.detail}</span>
+            </span>
+          ))}
+        </div>
+      )}
       <div className="arch">
         <div className="arch__pipeline">
           <div className="arch__pipeline-head mono">
@@ -68,6 +82,7 @@ function ThreatArtifact({ artifact }) {
       <div className="artifact-summary mono">
         <span><strong>{artifact.meta.threats}</strong> threats</span>
         <span><strong>{artifact.meta.mitigated}</strong> mitigated</span>
+        <span><strong>{artifact.meta.partial}</strong> partial</span>
         <span><strong>{artifact.meta.residual}</strong> residual</span>
       </div>
 
@@ -80,19 +95,26 @@ function ThreatArtifact({ artifact }) {
             </tr>
           </thead>
           <tbody>
-            {artifact.rows.map((row) => (
+            {artifact.rows.map((row, rowIndex) => (
               <tr key={row[0]}>
                 {row.map((cell, index) => (
                   <td key={cell} data-label={artifact.headers[index]}>{cell}</td>
                 ))}
                 <td data-label="STATUS">
-                  <Tag color="green" dot>MITIGATED</Tag>
+                  <Tag color={artifact.statuses[rowIndex].color} dot>
+                    {artifact.statuses[rowIndex].label}
+                  </Tag>
                 </td>
               </tr>
             ))}
           </tbody>
         </table>
       </div>
+
+      <p className="artifact-footnote mono">
+        <Icons.AlertTriangle size={13} />
+        {artifact.residualNote}
+      </p>
     </div>
   );
 }
@@ -215,6 +237,11 @@ function AdrArtifact({ artifact }) {
           </details>
         ))}
       </div>
+
+      <p className="artifact-footnote mono">
+        <Icons.AlertTriangle size={13} />
+        {artifact.footnote}
+      </p>
     </div>
   );
 }

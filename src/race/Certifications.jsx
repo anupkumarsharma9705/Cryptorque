@@ -14,7 +14,7 @@ export default function Certifications() {
           index="06"
           label="VERIFIED_SIGNALS"
           title="Verified signals."
-          description="Security and backend foundations — not a badge collection. Linked credentials open the original document; two have no public link."
+          description="Security and backend foundations — not a badge collection. Every credential below opens its issued certificate."
           aside={<span className="mono section-head__meta">{String(CERTS.length).padStart(2, '0')} CREDENTIALS</span>}
         />
 
