@@ -43,7 +43,7 @@ export const HERO = {
     { text: 'builds like', tone: 'accent' },
     { text: 'a race team.', tone: 'muted' },
   ],
-  sub: 'Java 21 and Spring Boot 4, pointed at money movement and identity. I work where the failure path is the feature: idempotent payments, fail-closed admission, audit trails that survive a bad deploy. Three systems, 864 tests run and 864 passing in CI; FinGateway\'s 9 Redis contract tests are opt-in locally. Every performance number below has a committed artifact behind it.',
+  sub: 'Java 21 and Spring Boot 4, pointed at money movement and identity. I work where the failure path is the feature: idempotent payments, fail-closed admission, audit trails that survive a bad deploy. Three systems, 864 tests run and 855 passing, 9 opt-in skips counted honestly. Every performance number below has a committed artifact behind it.',
   primaryCta: 'Read the case studies',
   secondaryCta: 'Open command palette',
   meta: [
@@ -59,11 +59,11 @@ export const HERO = {
     primary: '9.1',
     primaryUnit: 'ms',
     primaryLabel: 'STEADY-STATE P95 · 500 RPS / 60 S',
-    primaryNote: 'steady p99 22.0 ms · 351/351 pass in CI · 16/16 chaos',
+    primaryNote: 'steady p99 22.0 ms · 342/351 pass · 16/16 chaos',
     metrics: [
       { label: 'RATE HELD', value: '500', unit: 'rps · 60 s' },
       { label: 'P99', value: '22.0', unit: 'ms steady' },
-      { label: 'TESTS', value: '351/351', unit: 'pass/run · CI' },
+      { label: 'TESTS', value: '342/351', unit: 'pass/run · CI' },
       { label: 'CHAOS', value: '16/16', unit: 'held' },
     ],
     distLabel: 'P95_BY_PROFILE',
@@ -77,8 +77,7 @@ export const HERO = {
     log: [
       { status: 'ok', text: 'oauth2 client credentials verified' },
       { status: 'ok', text: 'fail-closed: redis down → 503' },
-      { status: 'ok', text: '351 tests run · 351 pass · 0 skipped in CI' },
-      { status: 'ok', text: 'redis contract suite: opt-in locally, required in CI' },
+      { status: 'ok', text: '351 tests run · 342 pass · 9 skipped in CI' },
       { status: 'ok', text: '16/16 chaos scenarios held' },
       { status: 'ok', text: 'audit: security events never sampled' },
     ],
@@ -108,7 +107,7 @@ export const SPECS = [
   },
   {
     label: 'PROOF',
-    value: '864 run / 864 pass / 0 skipped in CI · k6 500 rps · chaos drills',
+    value: '864 run / 855 pass / 9 skipped · k6 500 rps · chaos drills',
     tag: 'APPLIED',
     color: 'cyan',
   },
@@ -254,7 +253,7 @@ export const PROJECTS = [
     metrics: [
       { label: 'RATE HELD', value: '500', unit: 'rps · 60 s' },
       { label: 'P95', value: '9.1', unit: 'ms steady' },
-      { label: 'TESTS', value: '351', unit: 'of 351 pass · CI' },
+      { label: 'TESTS', value: '342', unit: 'of 351 pass · CI' },
       { label: 'CHAOS', value: '16/16', unit: 'held' },
     ],
     problem:
@@ -308,7 +307,7 @@ export const PROJECTS = [
       'JUnit 6',
     ],
     repo: 'https://github.com/anupkumarsharma9705/fintech-api-gateway',
-    note: '60 s hold at 500 rps · steady p95 9.1 / p99 22.0 ms · 351/351/0 in CI (9 Redis tests opt-in locally) · 16/16 chaos · commit 52087a3. Validation build — runtime evidence, not a certification.',
+    note: '60 s hold at 500 rps · steady p95 9.1 / p99 22.0 ms · 351 run / 342 pass / 9 skipped in CI (Redis tests opt-in) · 16/16 chaos · commit 52087a3. Validation build — runtime evidence, not a certification.',
     expandedByDefault: true,
   },
   {

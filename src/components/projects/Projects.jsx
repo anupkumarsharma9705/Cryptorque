@@ -55,7 +55,7 @@ const projects = [
       "Nginx",
     ] ,
     github: "https://github.com/anupkumarsharma9705/fintech-api-gateway",
-    note: "Capacity evidence: 60 s sampled read at 500 rps, steady p95 9.1 ms / p99 22.0 ms; 351/351/0 in CI; 16/16 chaos scenarios. Validation build, not a certification.",
+    note: "Capacity evidence: 60 s sampled read at 500 rps, steady p95 9.1 ms / p99 22.0 ms; 351 run / 342 pass / 9 skipped in CI; 16/16 chaos scenarios. Validation build, not a certification.",
   },
   {
     id: "sftg",
