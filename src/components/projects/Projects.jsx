@@ -1,28 +1,30 @@
 import React, { useState } from "react";
 
+// HISTORICAL SCAFFOLD: not imported by src/main.jsx. Active content lives in
+// src/race/data.js. Kept for history; claims below are aligned with the repo.
 const projects = [
   {
     id:          "fintech-gateway",
     index:       "01",
-    title:       "Adaptive Fintech API Security Gateway",
+    title:       "FinGateway",
     type:        "Independent Project",
-    status:      "COMPLETED",
+    status:      "VALIDATION BUILD",
     statusColor: "var(--accent-amber)",
     year:        "2026",
     problem:
       "Most backend systems are fully exposed to their own API — a single unvalidated request can trigger SQL injection, duplicate payments, or unlimited abuse. This gateway sits in front of any backend and evaluates the trustworthiness of every request in real time before it reaches business logic.",
     architecture:
-      "Two Spring Boot services: fintech-gateway (port 8081) intercepts all traffic through a 7-stage filter pipeline, and fintech-backend (port 8080) is the protected API. "
-      + "Redis stores rate-limit counts, trust tiers, blacklists, and idempotency state. "
-      + "MySQL persists every security decision to audit_logs and trust_history tables. "
+      "Two Spring Boot services: fintech-gateway (port 8081) runs five servlet filters, then an eight-step admission pipeline, and fintech-backend (port 8080) is the protected API. "
+      + "Redis holds the blacklist, trust tier, tenant+client GCRA quota, abuse ceiling and idempotency claims. "
+      + "MySQL stores a sampled audit trail with a Flyway-managed schema. "
       + "All services are containerized with Docker Compose.",
     implementation: [
-      "Multi-factor risk scoring engine calculating a 0–100 score per request from endpoint sensitivity, request frequency (Redis sliding window), time of day, payload size, and IP trust tier — decision thresholds configurable via environment variables",
-      "Three-state idempotency system (NOT_EXISTS → IN_PROGRESS → COMPLETED) using CachedBodyRequestWrapper and CachedResponseWrapper to prevent duplicate payment processing across retries and gateway restarts",
+      "Multi-factor risk scoring engine calculating a 0–100 score per request from endpoint sensitivity, request frequency (Redis GCRA), time of day, payload size, and IP trust tier — decision thresholds configurable via environment variables",
+      "Three-state idempotency system (NOT_EXISTS → IN_PROGRESS → COMPLETED) with an atomic SET NX EX claim, cached request/response wrappers, and 409 on a concurrent duplicate",
       "Progressive trust tier system with permanent Redis blacklist — 4 violation levels escalate from 1-minute cooldown to permanent ban, with throttle strike tracking to prevent threshold surfing attacks",
-      "Attack detection layer blocking SQL injection, XSS, and path traversal before requests reach the backend — validated at 100% accuracy across 20 k6 load test iterations",
-      "Async MySQL audit pipeline writing every security event via @Async PersistenceService — zero latency impact on request pipeline, with rolling Logback file logs for compliance",
-      "Full Docker Compose stack (gateway, backend, MySQL, Redis, Nginx frontend) with multi-stage Dockerfiles, non-root container users, health-check-ordered startup, and k6 load testing containerized alongside the stack",
+      "Attack detection layer with three-pass normalisation, then SQLi/XSS/traversal/command-injection inspection — caught 100% of the scripted k6 payload classes; regex detection remains bounded, not a managed WAF",
+      "Async MySQL audit pipeline writing security events via @Async PersistenceService; clean ALLOW traffic is sampled, while BLOCK and auth events are never sampled",
+      "Four-service Docker Compose stack (gateway, backend, MySQL, Redis) with multi-stage Dockerfiles, non-root container users, health-check-ordered startup, and a separate load-test overlay with an nginx sink",
     ],
     challenges: [
       "HTTP InputStream can only be read once — attack detection consumed the body, leaving nothing for the proxy to forward. Solved with CachedBodyRequestWrapper storing bytes on first read and replaying on every subsequent getInputStream() call",
@@ -31,11 +33,11 @@ const projects = [
     ],
     productionThinking: {
       considerations: [
-        "Fixed window rate limiting has a boundary exploitation vulnerability — an attacker can send requests at 11:59 and 12:00, doubling allowed rate. Production fix: Redis Sorted Set with ZADD/ZREMRANGEBYSCORE/ZCARD for true sliding window",
-        "Regex-based attack detection is bypassable via URL encoding (%27 instead of '). Production fix: normalize input (URL decode → Unicode normalize → strip null bytes) before pattern matching, or deploy AWS WAF at the edge",
-        "Idempotency has a race condition — two simultaneous requests with the same key can both pass the isProcessed check before either writes IN_PROGRESS. Production fix: Redis atomic SET NX EX command",
-        "ddl-auto=update silently alters schemas on deployment. Production fix: validate mode with Flyway versioned migration scripts",
-        "IP-only identity is bypassable via VPN rotation. Production fix: composite identity using hash(userId + deviceFingerprint + IP)",
+        "GCRA is the default limiter: O(1) state per key and smooth burst handling. The sorted-set fallback preserves exact window semantics for auditors; the fixed-window boundary exploit is addressed",
+        "Three-pass normalisation (URL decode → Unicode compatibility forms → control-character stripping) runs before regex inspection. Regex detection is still bounded, so a managed WAF at the edge remains the production recommendation",
+        "Idempotency claims are atomic (SET NX EX) and concurrent duplicates get 409. Residual risk: TTL/stale claims and full nonce/timestamp replay protection are not implemented",
+        "Flyway versioned migrations are in place; schema changes are validated before deployment. Residual risk: migration rollback and restore drills are not automated",
+        "IP-only identity is bypassable via VPN rotation. Residual risk: composite identity using hash(userId + deviceFingerprint + IP) is not implemented",
       ],
     },
     tech: [
@@ -48,12 +50,12 @@ const projects = [
       "Docker",
       "Docker Compose",
       "k6",
-      "JUnit 5",
+      "JUnit 6",
       "Logback",
       "Nginx",
     ] ,
-    github: "https://github.com/anupkumarsharma9705/FinGateway.git",
-    note: "Gateway validated under k6 load test — 50 VUs · 104 rps · 6,296 requests · 100% attack detection · 0 server crashes",
+    github: "https://github.com/anupkumarsharma9705/fintech-api-gateway",
+    note: "Capacity evidence: 60 s sampled read at 500 rps, steady p95 9.1 ms / p99 22.0 ms; 351/351/0 in CI; 16/16 chaos scenarios. Validation build, not a certification.",
   },
   {
     id: "sftg",

@@ -54,11 +54,11 @@ Theme choice persists in `localStorage` under `aks-theme`. The palette and overl
 
 The artifacts section renders the engineering record: the five servlet filters, the eight admission steps inside `RequestLoggingFilter`, an 8-threat STRIDE table, two k6 runs, and four decision entries (one committed ADR, three derived).
 
-Test counts are always run / pass / skipped. At the current heads: 864 / 855 / 9. The 9 skips are FinGateway's opt-in Redis contract tests; SFTG's 9 integration tests now run in CI against a MySQL service (Testcontainers locally). A skipped test is never counted as a pass.
+Test counts are always run / pass / skipped. In CI the three repos report 864 / 864 / 0. FinGateway is 351 / 351 / 0 with its Redis contract tests enabled; without Redis, the same suite is 351 / 342 / 9 because those nine tests are opt-in locally. SFTG's 9 integration tests run in CI against a MySQL service (Testcontainers locally). A skipped test is never counted as a pass.
 
 The capacity headline is a 60-second hold at 500 rps: steady-state p95 9.1 ms / p99 22.0 ms, run 2026-11-18 on a 12 vCPU / 16 GB host with a 2 CPU / 1 GiB gateway container (commit `52087a3`). Whole-run p99 is 20.3 ms. The 1-hour soak at 400 rps held p95 6.2 ms but produced a 2.2 s p99 tail; it is reported, not hidden. This is a reproducible single-host benchmark, not a production SLA or a multi-region claim. The attack-mix run is a separate 60-second, 50-VU local Docker check (104.9 rps, p99 47.6 ms) and is labelled as such.
 
-The 20,000 req/s figure is T4 in FinGateway's `SCALING-PLAN.md` — a hypothesis to be measured, not a result. FinGateway's Kubernetes manifests render in the repo but have not been applied to a live cluster; its release workflow is implemented but has not been exercised by a tag.
+The 20,000 req/s figure is T4 in FinGateway's `SCALING-PLAN.md` — a hypothesis to be measured, not a result. FinGateway's Kubernetes manifests render in the repo but have not been applied to a live cluster; its release workflow ran for `v0.1.0` (SBOM, cosign keyless signing, SBOM attestation, BuildKit provenance), though tag releases still skip the nine real-Redis contract tests.
 
 Leash's 97.5% is line coverage for `com/leash/policy/**` only (115/118), against a scoped 90% gate — not whole-backend coverage.
 
