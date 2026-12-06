@@ -5,3 +5,11 @@
 [build.environment]
   NODE_VERSION = "22"
   NPM_FLAGS = "--no-audit --no-fund"
+
+# The UI-installed inline-critical plugin fails in inline-critical@8.0.0 on
+# jsdom 16.7.0. Skip its HTML processing until the upstream fix is available.
+[[plugins]]
+  package = "netlify-plugin-inline-critical-css"
+
+  [plugins.inputs]
+    fileFilter = ["!*.html"]
